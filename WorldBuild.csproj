@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- SFS PC 1.6.00.18 In-World Build Mode Mod (Native SFS UGUI + UITools)
+       Build: dotnet build -c Release
+       Output: bin\WorldBuild.dll -> <Game>\Mods\WorldBuild\WorldBuild.dll -->
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <OutputType>Library</OutputType>
+    <AssemblyName>WorldBuild</AssemblyName>
+    <RootNamespace>WorldBuildMod</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\</OutputPath>
+    <Deterministic>false</Deterministic>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.2.1</Version>
+    <Product>WorldBuild</Product>
+    <NoWarn>CS0649;CS0169;CS0414;CS0618;CS0436</NoWarn>
+    <GameRoot Condition="'$(GameRoot)' == ''">D:\2SFS Project\Spaceflight Simulator Game</GameRoot>
+    <GameManaged Condition="'$(GameManaged)' == ''">$(GameRoot)\Spaceflight Simulator_Data\Managed</GameManaged>
+    <UIToolsDll Condition="'$(UIToolsDll)' == ''">$(GameRoot)\Mods\UITools\UITools.dll</UIToolsDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(GameManaged)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameManaged)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UITools"><HintPath>$(UIToolsDll)</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(GameManaged)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameManaged)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(GameManaged)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.Physics2DModule"><HintPath>$(GameManaged)\UnityEngine.Physics2DModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameManaged)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(GameManaged)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(GameManaged)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="CleanReferenceCopies" AfterTargets="Build">
+    <ItemGroup>
+      <_CopiedDlls Include="$(OutputPath)*.dll" Exclude="$(OutputPath)WorldBuild.dll" />
+    </ItemGroup>
+    <Delete Files="@(_CopiedDlls)" />
+  </Target>
+
+</Project>
